@@ -253,4 +253,20 @@ export const ABONOS: Abono[] = [
   { fecha: "2026-10-08", monto: 2_492_979, glosa: "0533219977 Transf. EDIFICIO LOS VI", doc: "016001482", cartolaMes: "Cartola N°30 (Octubre 2026)" },
   { fecha: "2026-10-13", monto: 7_616_718, glosa: "0765700329 REMUNERACION SKYRING", doc: "0", cartolaMes: "Cartola N°30 (Octubre 2026)" },
   { fecha: "2026-10-15", monto: 2_508_420, glosa: "0533219977 Transf. EDIFICIO LOS VI", doc: "016001486", cartolaMes: "Cartola N°30 (Octubre 2026)" },
+
+  // ============ CARTOLA N°31 (30/10/2026 - 26/11/2026) — Abonos $22.090.855 ============
+  // PROVISORIA al 26-nov-2026 (reemplazar por la histórica cuando llegue).
+  // Pagos de contrato: Barranco paga F110 directo ($7.649.521, 06-11); SCG paga F97 Flota 1
+  // ($1.052.478) y F98 Flota 2 ($926.160) el 09-11; Axopur paga F105 ($1.112.970, 09-11);
+  // Vikingos $2.508.420 el 11-11 (mismo monto que F99, ya pagada el 15-10 — la cuota 9/F108 es
+  // $2.519.224: revisar); Puerta Patagonia $3.262.252 el 24-11. Rescate Fondos Mutuos = tesorería.
+  // EXCLUIDO: 2 abonos "GemaVisita Proveedor FA 27" $289.527 (09-11) son reversos de cargos idénticos.
+  // Validado: 7 abonos = $21.511.801 (encabezado $22.090.855 incluye 2 reversos GemaVisita $579.054).
+  { fecha: "2026-11-02", monto: 5_000_000, glosa: "Rescate Fondos Mutuos", doc: "000000000", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-06", monto: 7_649_521, glosa: "00781918873 PAGO FEL 110", doc: "003500260", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-09", monto: 1_052_478, glosa: "0141831984 Transf.", doc: "003926311", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-09", monto: 926_160, glosa: "0141831984 Transf.", doc: "003926311", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-09", monto: 1_112_970, glosa: "0768585725 Transf. BEBIDAS FUNCION", doc: "001208110", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-11", monto: 2_508_420, glosa: "0533219977 Transf. EDIFICIO LOS VI", doc: "001600150", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-24", monto: 3_262_252, glosa: "0533192734 Transf de CODOMINIO PUE", doc: "000000000", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
 ];

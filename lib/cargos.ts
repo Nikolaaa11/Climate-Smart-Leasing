@@ -173,4 +173,19 @@ export const CARGOS: Cargo[] = [
   { fecha: "2026-10-20", monto: 15_628_451, glosa: "Reintegro Factura 7647868 (Viaje)", doc: "495557545", cartolaMes: "Cartola N°30 (Octubre 2026)" },
   { fecha: "2026-10-20", monto: 447_958, glosa: "F29 Septiembre CSL", doc: "495716301", cartolaMes: "Cartola N°30 (Octubre 2026)" },
   { fecha: "2026-10-28", monto: 40_647, glosa: "COM.MANTENCION PLAN", doc: "0", cartolaMes: "Cartola N°30 (Octubre 2026)" },
+
+  // ============ CARTOLA N°31 (30/10/2026 - 26/11/2026) — Cargos $8.787.722 ============
+  // PROVISORIA al 26-nov-2026. "Reintegro Factura HDI Seguro Camio" $3.915.886 = transferencia
+  // masiva (JPG $107.886 + Geoprocess $3.808.000, planilla X36).
+  // EXCLUIDO: 2 cargos "GemaVisita Proveedor FA 27" $289.527 (09-11) revertidos el mismo día; se
+  // registra solo el tercero (10-11), que no tuvo reverso.
+  // Validado: 8 cargos = $8.208.668 (encabezado $8.787.722 incluye 2 cargos revertidos $579.054).
+  { fecha: "2026-11-03", monto: 32_130, glosa: "Devolución FA13677 Cristian Saez", doc: "003500260", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-03", monto: 2_834_746, glosa: "BH126 Asesoria Marketing", doc: "003500260", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-09", monto: 3_915_886, glosa: "Reintegro Factura HDI Seguro Camio", doc: "003500260", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-10", monto: 289_527, glosa: "GemaVisita Proveedor FA 27", doc: "003500260", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-12", monto: 472_829, glosa: "GemaVisita Proveedor FA 32", doc: "003500260", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-12", monto: 73_712, glosa: "PAGO 50 F341 RIOHS", doc: "003500260", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-12", monto: 108_103, glosa: "Cuota 2/11 Poliza 85103172", doc: "003500260", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
+  { fecha: "2026-11-20", monto: 481_735, glosa: "F29 Octubre 2026", doc: "003500260", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
 ];

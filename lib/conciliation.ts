@@ -60,6 +60,12 @@ function isoDate(d: Date): string {
  * validó — es lo que hace auditable la decisión humana.
  */
 const IMPUTACION_MANUAL: Record<string, { contractId: string; razon: string }> = {
+  // SCG pagó F97 (Flota 1, cuota 20/48, $1.052.478) el 09-nov-2026 (Cartola N°31, doc 003926311).
+  // El heurístico por cercanía lo mandaría a Flota 2 ($1.052.478 queda más cerca de 1.075.000).
+  "2026-11-09|1052478": {
+    contractId: "C-004",
+    razon: "SCG — monto exacto de F97 Flota 1 cuota 20/48 ($1.052.478)",
+  },
   // SCG pagó la factura F81 (Flota 1, cuota 17/48, $1.047.650) en dos partes:
   // $300.000 el 27-jul-2026 + $747.650 el 28-jul-2026 = $1.047.650 exacto.
   // Cartola N°27, docs 003926206 y 003926208.
