@@ -258,8 +258,9 @@ export const ABONOS: Abono[] = [
   // PROVISORIA al 26-nov-2026 (reemplazar por la histórica cuando llegue).
   // Pagos de contrato: Barranco paga F110 directo ($7.649.521, 06-11); SCG paga F97 Flota 1
   // ($1.052.478) y F98 Flota 2 ($926.160) el 09-11; Axopur paga F105 ($1.112.970, 09-11);
-  // Vikingos $2.508.420 el 11-11 (mismo monto que F99, ya pagada el 15-10 — la cuota 9/F108 es
-  // $2.519.224: revisar); Puerta Patagonia $3.262.252 el 24-11. Rescate Fondos Mutuos = tesorería.
+  // Vikingos $2.508.420 el 11-11 = pago de F108 (cuota 9/24, $2.519.224) con el monto del mes
+  // anterior; quedan $10.804 por cobrar (confirmado por CSL 26-11-2026). Puerta Patagonia
+  // $3.262.252 el 24-11 (F95). Rescate Fondos Mutuos = tesorería.
   // EXCLUIDO: 2 abonos "GemaVisita Proveedor FA 27" $289.527 (09-11) son reversos de cargos idénticos.
   // Validado: 7 abonos = $21.511.801 (encabezado $22.090.855 incluye 2 reversos GemaVisita $579.054).
   { fecha: "2026-11-02", monto: 5_000_000, glosa: "Rescate Fondos Mutuos", doc: "000000000", cartolaMes: "Cartola N°31 (Noviembre 2026)" },
