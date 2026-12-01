@@ -283,7 +283,7 @@ const C001_RENTAS_EMITIDAS: Record<string, { neto: number; factura: string }> = 
  */
 export function generateCuotasForContract(c: Contract): Cuota[] {
   const cuotas: Cuota[] = [];
-  const inicio = new Date(c.fechaInicioPagos + "T00:00:00");
+  const inicio = new Date((c.calendarioDesde ?? c.fechaInicioPagos) + "T00:00:00");
   const firma = new Date(c.fechaFirma + "T00:00:00");
 
   // Special: contracts with primera renta at firma (Flota 1 & 2)
@@ -465,6 +465,28 @@ export function generateCuotasForContract(c: Contract): Cuota[] {
  *  2. FIFO for the rest: apply the remainder to the oldest open cuota and
  *     spill forward. Any final excess is credited to the last cuota.
  */
+/**
+ * IMPUTACIÓN A CUOTA — cuando las cuotas de un contrato valen casi lo mismo (Vikingos:
+ * todas dentro del ±1,5%), el calce exacto no distingue una de otra y los pagos caen en
+ * orden FIFO aunque el cliente haya pagado otra factura. Acá se fija a mano qué cuota
+ * paga cada abono. Clave: `contrato|fecha|monto`. Si el abono excede lo que falta de su
+ * cuota, el excedente queda como saldo a favor (abono anticipado en la última cuota),
+ * NO se derrama a la cuota siguiente.
+ */
+const IMPUTACION_CUOTA: Record<string, string> = {
+  // Vikingos (C-002) — calce por monto y fecha de pago contra cada factura (revisado 01-12-2026)
+  "C-002|2026-05-06|2430357": "Cuota 1/24", // F54
+  "C-002|2026-05-06|2431760": "Cuota 2/24", // F55
+  "C-002|2026-05-12|2452817": "Cuota 3/24", // F65
+  "C-002|2026-06-16|2483824": "Cuota 4/24", // F70
+  "C-002|2026-07-17|2492307": "Cuota 5/24", // F83
+  "C-002|2026-09-02|2492307": "Cuota 6/24", // F88, pagada con el monto de F83 ($672 menos)
+  "C-002|2026-10-08|2495115": "Cuota 7/24", // F94
+  "C-002|2026-10-08|2492979": "Cuota 6/24", // F88 pagada por 2ª vez → completa $672 y el resto ($2.492.307) es saldo a favor
+  "C-002|2026-10-15|2508420": "Cuota 8/24", // F99
+  "C-002|2026-11-11|2508420": "Cuota 9/24", // F108, pagada con el monto de F99 ($10.804 menos) — confirmado CSL 26-11-2026
+};
+
 function allocateAbonos(cuotas: Cuota[], abonos: Abono[]): void {
   const sortedAbonos = [...abonos].sort((a, b) => a.fecha.localeCompare(b.fecha));
 
@@ -475,6 +497,25 @@ function allocateAbonos(cuotas: Cuota[], abonos: Abono[]): void {
 
   for (const ab of sortedAbonos) {
     let restante = ab.monto;
+
+    // Paso 0: imputación manual a una cuota específica
+    const pin = cuotas.length > 0 ? IMPUTACION_CUOTA[`${cuotas[0].contractId}|${ab.fecha}|${ab.monto}`] : undefined;
+    const destino = pin ? cuotas.find(c => c.numero === pin) : undefined;
+    if (destino) {
+      const falta = Math.max(0, destino.totalFacturado - destino.totalPagado);
+      const aplicar = Math.min(restante, falta);
+      if (aplicar > 0) {
+        destino.matchedAbonos.push({ fecha: ab.fecha, monto: ab.monto, glosa: ab.glosa, aplicado: aplicar });
+        destino.totalPagado += aplicar;
+        restante -= aplicar;
+      }
+      if (restante > EPS_REDONDEO) {
+        const last = cuotas[cuotas.length - 1];
+        last.matchedAbonos.push({ fecha: ab.fecha, monto: ab.monto, glosa: `${ab.glosa} (saldo a favor)`, aplicado: restante });
+        last.totalPagado += restante;
+      }
+      continue;
+    }
 
     // Paso 1: calce exacto contra una cuota específica
     const exacta = openCuotas().find(c => {

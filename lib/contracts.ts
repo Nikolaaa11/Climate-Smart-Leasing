@@ -44,6 +44,10 @@ export interface Contract {
   // ej. primera y última renta prorrateadas por días (Camión 1). Si existe, reemplaza el
   // cálculo regular de fechas/UF y su largo debe ser igual a `nCuotas`.
   cuotasDetalle?: { fecha: string; uf: number; nota: string }[];
+  // Fecha base del calendario de cuotas proyectadas cuando difiere de `fechaInicioPagos`
+  // (ej. Vikingos: cuotas 1 y 2 se facturaron juntas en abril, así que la cuota k cae en
+  // el mes k-1 desde marzo).
+  calendarioDesde?: string;
   nCuotas: number;
   anticipoTotal?: number;
   anticipoNCuotas?: number;
@@ -122,6 +126,9 @@ export const CONTRACTS: Contract[] = [
     direccion: "Los Vikingos 6444, Las Condes, Región Metropolitana",
     fechaFirma: "2026-01-23",
     fechaInicioPagos: "2026-04-01",
+    // F54 y F55 (cuotas 1 y 2) se emitieron juntas el 05-04-2026; desde ahí una por mes
+    // el día 5 (F115 = cuota 10 el 05-12-2026). Las cuotas aún no facturadas se proyectan así.
+    calendarioDesde: "2026-03-05",
     monedaRenta: "UF",
     rentaUf: 51.29,
     nCuotas: 24,
