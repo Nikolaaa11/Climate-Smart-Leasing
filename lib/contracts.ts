@@ -40,6 +40,10 @@ export interface Contract {
   rentaUf2DesdeCuota?: number;
   rentaClpNeta?: number;
   pagoInicialNeto?: number;   // Pago inicial en CLP neto facturado al firmar (ej. Axopur $7.500.000)
+  // Calendario explícito de cuotas (fecha + UF de cada una) cuando no son todas iguales,
+  // ej. primera y última renta prorrateadas por días (Camión 1). Si existe, reemplaza el
+  // cálculo regular de fechas/UF y su largo debe ser igual a `nCuotas`.
+  cuotasDetalle?: { fecha: string; uf: number; nota: string }[];
   nCuotas: number;
   anticipoTotal?: number;
   anticipoNCuotas?: number;
@@ -287,6 +291,41 @@ export const CONTRACTS: Contract[] = [
     cuentaDestino: "Banco Santander Cta. Cte. N° 9427-8910",
     docFuente: "Factura SII N°74 (11-may-2026). Contrato de compraventa firmado aún SIN ARCHIVO — el registro se apoya en la factura y en las 4 transferencias recibidas el 26/06/2026 (cartola N°26).",
     obs: "COMPRAVENTA a Comercializadora Resin & Polimers Technology Ltda (RUT 76.058.363-4). Facturada con la Factura SII N°74 (11-may-2026): 'Curtain lamella, model drawing H008647, incluye documentación y planos de ingeniería' — neto $14.458.056 + IVA $2.747.031 = $17.205.087. Pagada el 26-jun-2026 en 4 transferencias (3× $5.000.000 + $2.205.087) desde el RUT 76.058.363-4, glosa 'Transf. COMERCIALIZADOR'. Pendiente: subir el contrato de compraventa firmado a /public/contratos (confirmar rep. legal y detalle de equipos).",
+  },
+  {
+    id: "C-009",
+    archivoPdf: "/contratos/C-009_Camion1_Tecmavida.pdf",
+    proyecto: "Camión 1",
+    cliente: "Tecnología y Ecomateriales SpA",
+    rutCliente: "78.343.203-K",
+    rutPagadorBanco: "078343203K",
+    repLegal: "José Antonio Maturana Coronado (RUT 17.535.949-4)",
+    direccion: "La Obra Parcela 12 Lt 2, Talca, Región del Maule",
+    fechaFirma: "2026-10-16",
+    fechaInicioPagos: "2026-10-16",
+    monedaRenta: "UF",
+    rentaUf: 49,
+    // Renta 49 UF/mes por 6 meses (16-10-2026 → 15-04-2027) = 294 UF. Facturación por mes
+    // calendario (instrucción CSL 01-12-2026): octubre prorrateado por los días de arriendo,
+    // noviembre a marzo completos y abril como saldo hasta completar las 294 UF.
+    cuotasDetalle: [
+      { fecha: "2026-10-16", uf: 25.29, nota: "Octubre 2026 parcial: 16 a 31-oct (16/31 días × 49 UF)" },
+      { fecha: "2026-11-10", uf: 49, nota: "Noviembre 2026 completo" },
+      { fecha: "2026-12-10", uf: 49, nota: "Diciembre 2026" },
+      { fecha: "2027-01-10", uf: 49, nota: "Enero 2027" },
+      { fecha: "2027-02-10", uf: 49, nota: "Febrero 2027" },
+      { fecha: "2027-03-10", uf: 49, nota: "Marzo 2027" },
+      { fecha: "2027-04-10", uf: 23.71, nota: "Abril 2027 parcial: 1 a 15-abr (saldo hasta 294 UF = 6 × 49)" },
+    ],
+    nCuotas: 7,
+    ivaIncluido: false,
+    vigenciaMeses: 6,
+    facturacionDia: "Mensual; renta pagadera a más tardar el día 10 de cada mes (Cl. 6)",
+    plazoPagoDias: "Hasta el día 10 de cada mes",
+    interesMora: "Sólo intereses o recargos legales (Cl. 6)",
+    cuentaDestino: "Banco Santander Cta. Cte. N° 9427-8910",
+    docFuente: "Contrato Arriendo Camion CSL-Tecmavida.pdf (fechado 16/10/2026, Santiago; firma electrónica avanzada: arrendatario 27/11/2026, CSL 30/11/2026).",
+    obs: "Arriendo simple (sin opción de compra) de camión eléctrico Sany HQC2L10EV1 2026, patente LPHP48-0, VIN LFXDB22P9S3018502, nuevo, capacidad 3.600 kg. Plazo 6 meses: 16-10-2026 a 15-04-2027. Renta 49 UF mensual al valor UF del día de pago; se asume + IVA (el contrato no lo precisa — confirmar). Kilometraje libre en Chile. Energía, peajes y multas de cargo del arrendatario; permiso, revisión técnica, seguro (HDI póliza 85000000103172, vence 03/09/2027) y mantenciones de cargo de CSL. Término anticipado sin causa con 30 días de aviso. Contacto arrendatario: ji.prieto@evoquenergy.com. ⚠️ El Anexo A nombra al arrendatario como 'Evoque Energy SpA' en vez de Tecnología y Ecomateriales SpA — corregir.",
   },
 ];
 

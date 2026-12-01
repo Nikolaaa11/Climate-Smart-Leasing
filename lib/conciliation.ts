@@ -108,6 +108,11 @@ export function identifyContract(abono: Abono): { contract: Contract | null; rea
   if (glosa.includes("0772212038") || glosa.includes("AGROTECN") || glosa.includes("TRONGKAI")) {
     return { contract: CONTRACTS.find(c => c.id === "C-003")!, reason: "RUT/Nombre Trongkai" };
   }
+  // === Camión 1 — Tecnología y Ecomateriales SpA (RUT 78.343.203-K) / Evoque Energy ===
+  if (glosa.includes("078343203K") || glosa.includes("78343203K") || glosa.includes("TECNOLOGIA Y EC") || glosa.includes("EVOQUE")) {
+    return { contract: CONTRACTS.find(c => c.id === "C-009")!, reason: "RUT/Nombre Tecnología y Ecomateriales — arriendo Camión 1 (C-009)" };
+  }
+
   // === Barranco Amarillo (RUT 0781918873 — único) ===
   // El "Traspaso de cuenta" de $145.563.465 (28/04/2026) corresponde al PAGO
   // INICIAL del contrato: factura SII F58 (01/05/2026), 3.051,93 UF = $145.563.464
@@ -391,14 +396,22 @@ export function generateCuotasForContract(c: Contract): Cuota[] {
 
   // Regular cuotas
   for (let k = 1; k <= c.nCuotas; k++) {
-    const fecha = addMonths(inicio, k - 1);
+    const det = c.cuotasDetalle?.[k - 1];
+    const fecha = det ? new Date(det.fecha + "T12:00:00") : addMonths(inicio, k - 1);
     let neto = 0;
     let iva = 0;
     let uf: number | null = null;
     let ufVal: number | null = null;
     let notas = "";
 
-    if (c.monedaRenta === "UF" && c.rentaUf) {
+    if (det) {
+      // Calendario explícito (ej. Camión 1: primera y última renta prorrateadas)
+      uf = det.uf;
+      ufVal = ufForBilling(fecha);
+      neto = Math.round(det.uf * ufVal);
+      iva = Math.round(neto * IVA);
+      notas = det.nota;
+    } else if (c.monedaRenta === "UF" && c.rentaUf) {
       // Renta vigente para esta cuota (considera rebaja escalonada, ej. SCG)
       const rentaUfVig =
         c.rentaUf2 && c.rentaUf2DesdeCuota && k >= c.rentaUf2DesdeCuota
