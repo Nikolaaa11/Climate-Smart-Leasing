@@ -102,7 +102,11 @@ export const FACTURAS: FacturaSII[] = [
   { folio: 109, contrato: "C-001", cuotaKey: "Cuota 7/36", fecha: "2026-11-05", uf: 67.13, valorUf: 41274, neto: 2770724, iva: 526438, total: 3297162 },
   { folio: 101, contrato: "C-006", cuotaKey: "Cuota 6/24", fecha: "2026-10-05", uf: 155.74, valorUf: 41098, neto: 6400603, iva: 1216115, total: 7616718 },
   { folio: 110, contrato: "C-006", cuotaKey: "Cuota 7/24", fecha: "2026-11-05", uf: 155.74, valorUf: 41275, neto: 6428169, iva: 1221352, total: 7649521 },
-  // ===== Facturas noviembre-diciembre 2026 (F112-F117) =====
+  // ===== Facturas noviembre-diciembre 2026 (F111-F117) =====
+  // F111 (30-11-2026): Trongkai cuotas 4, 5 y 6 de 8 en una sola factura ($400.000 neto c/u).
+  { folio: 111, contrato: "C-003", cuotaKey: "Cuota 4/8", fecha: "2026-11-30", uf: null, valorUf: null, neto: 400000, iva: 76000, total: 476000 },
+  { folio: 111, contrato: "C-003", cuotaKey: "Cuota 5/8", fecha: "2026-11-30", uf: null, valorUf: null, neto: 400000, iva: 76000, total: 476000 },
+  { folio: 111, contrato: "C-003", cuotaKey: "Cuota 6/8", fecha: "2026-11-30", uf: null, valorUf: null, neto: 400000, iva: 76000, total: 476000 },
   { folio: 113, contrato: "C-004", cuotaKey: "Cuota 22/48", fecha: "2026-11-21", uf: 21.58, valorUf: 41378, neto: 892937, iva: 169658, total: 1062595 },
   { folio: 114, contrato: "C-005", cuotaKey: "Cuota 18/48", fecha: "2026-11-21", uf: 18.99, valorUf: 41378, neto: 785768, iva: 149296, total: 935064 },
   { folio: 112, contrato: "C-007", cuotaKey: "Cuota 2/48", fecha: "2026-12-05", uf: 22.66, valorUf: 41474, neto: 939801, iva: 178562, total: 1118363 },
