@@ -102,6 +102,13 @@ export const FACTURAS: FacturaSII[] = [
   { folio: 109, contrato: "C-001", cuotaKey: "Cuota 7/36", fecha: "2026-11-05", uf: 67.13, valorUf: 41274, neto: 2770724, iva: 526438, total: 3297162 },
   { folio: 101, contrato: "C-006", cuotaKey: "Cuota 6/24", fecha: "2026-10-05", uf: 155.74, valorUf: 41098, neto: 6400603, iva: 1216115, total: 7616718 },
   { folio: 110, contrato: "C-006", cuotaKey: "Cuota 7/24", fecha: "2026-11-05", uf: 155.74, valorUf: 41275, neto: 6428169, iva: 1221352, total: 7649521 },
+  // ===== Facturas noviembre-diciembre 2026 (F112-F117) =====
+  { folio: 113, contrato: "C-004", cuotaKey: "Cuota 22/48", fecha: "2026-11-21", uf: 21.58, valorUf: 41378, neto: 892937, iva: 169658, total: 1062595 },
+  { folio: 114, contrato: "C-005", cuotaKey: "Cuota 18/48", fecha: "2026-11-21", uf: 18.99, valorUf: 41378, neto: 785768, iva: 149296, total: 935064 },
+  { folio: 112, contrato: "C-007", cuotaKey: "Cuota 2/48", fecha: "2026-12-05", uf: 22.66, valorUf: 41474, neto: 939801, iva: 178562, total: 1118363 },
+  { folio: 115, contrato: "C-002", cuotaKey: "Cuota 10/24", fecha: "2026-12-05", uf: 51.29, valorUf: 41474, neto: 2127201, iva: 404168, total: 2531369 },
+  { folio: 116, contrato: "C-001", cuotaKey: "Cuota 8/36", fecha: "2026-12-05", uf: 67.13, valorUf: 41474, neto: 2784150, iva: 528989, total: 3313139 },
+  { folio: 117, contrato: "C-006", cuotaKey: "Cuota 8/24", fecha: "2026-12-05", uf: 155.74, valorUf: 41474, neto: 6459161, iva: 1227241, total: 7686402 },
 ];
 
 /** Índice contrato|cuotaKey -> factura, para overlay en la conciliación. */
