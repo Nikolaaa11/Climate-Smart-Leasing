@@ -23,6 +23,7 @@ export const UF_END_OF_MONTH: Record<string, number> = {
   "2026-06": 40820.31,
   "2026-07": 40844.79,
   "2026-08": 40873.77,
+  "2026-11": 41474, // UF usada en F112–F117 (emitidas 05-12-2026); estimación para facturar dic-2026 en adelante
 };
 
 // UF on specific payment dates used in cartolas
